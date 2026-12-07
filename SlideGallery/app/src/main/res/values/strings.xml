@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">幻灯片相册</string>
+
+    <string name="tab_photos">照片</string>
+    <string name="tab_albums">相册</string>
+    <string name="tab_discover">发现</string>
+
+    <string name="title_albums">相册</string>
+    <string name="action_slideshow">幻灯片播放</string>
+    <string name="action_select_all">全选</string>
+    <string name="action_clear_selection">取消选择</string>
+    <string name="selected_count">已选择 %1$d 项</string>
+
+    <string name="empty_photos_title">还没有照片</string>
+    <string name="empty_photos_desc">设备本地暂时没有可显示的图片</string>
+    <string name="permission_title">需要相册访问权限</string>
+    <string name="permission_desc">用于读取本地照片进行浏览与幻灯片播放，所有照片均在本机处理，不会上传到任何服务器。</string>
+    <string name="permission_action">授予权限</string>
+    <string name="permission_denied_desc">权限被拒绝，可在系统设置中重新开启</string>
+    <string name="permission_partial_hint">当前仅能访问你选中的部分照片</string>
+    <string name="open_settings">打开设置</string>
+
+    <string name="slide_interval">播放间隔</string>
+    <string name="slide_transition">转场效果</string>
+    <string name="slide_loop">循环播放</string>
+    <string name="slide_music">背景音乐</string>
+    <string name="slide_music_off">静音</string>
+    <string name="slide_music_pick">选择本地音乐</string>
+    <string name="slide_prev">上一张</string>
+    <string name="slide_next">下一张</string>
+    <string name="slide_play">播放</string>
+    <string name="slide_pause">暂停</string>
+    <string name="slide_back">退出播放</string>
+    <string name="slide_settings">播放设置</string>
+    <string name="slide_paging">%1$d / %2$d</string>
+    <string name="slide_load_failed">这张照片无法加载</string>
+
+    <string name="interval_sec">%1$d 秒</string>
+    <string name="transition_fade">淡入淡出</string>
+    <string name="transition_slide">左右滑动</string>
+    <string name="transition_scale">轻微缩放</string>
+    <string name="columns_menu">网格列数</string>
+    <string name="discover_placeholder">发现</string>
+    <string name="discover_placeholder_desc">此模块为占位页，原型版本未实现</string>
+    <string name="albums_placeholder_desc">全部照片已按日期分组展示在「照片」页</string>
+</resources>
