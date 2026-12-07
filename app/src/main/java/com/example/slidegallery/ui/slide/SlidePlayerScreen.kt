@@ -46,10 +46,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -222,14 +223,14 @@ fun SlidePlayerScreen(
             .background(Color.Black)
             .pointerInput(Unit) {
                 awaitEachGesture {
-                    val down = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                    val down = awaitPointerEvent()
                     down.changes.forEach { it.consume() }
                     var totalPan = Offset.Zero
                     var finished = false
                     var verticalDominant = false
 
                     while (!finished) {
-                        val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                        val event = awaitPointerEvent()
                         finished = event.changes.any { !it.pressed }
                         if (finished) break
                         event.changes.forEach { it.consume() }

@@ -47,7 +47,7 @@ class SlideMusicController(private val context: Context) {
                     start()
                 }
             } catch (e: IOException) {
-                releasePlayer(primary)
+                releasePlayer(this@apply.primary)
                 null
             } catch (e: IllegalStateException) {
                 null

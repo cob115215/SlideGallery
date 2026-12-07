@@ -41,12 +41,11 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ViewColumn
+import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.FolderCopy
-import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.PlayCircleOutline
 import androidx.compose.material.icons.outlined.Slideshow
@@ -256,7 +255,7 @@ private fun HomeTopBar(
             Box {
                 IconButton(onClick = { onColumnMenuChange(true) }) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ViewColumn,
+                        imageVector = Icons.Outlined.GridView,
                         contentDescription = stringResource(R.string.columns_menu)
                     )
                 }
@@ -394,7 +393,7 @@ private fun HomeBottomBar(
                 ) {
                     Icon(
                         imageVector = when (item) {
-                            HomeTab.PHOTOS -> Icons.Outlined.PhotoLibrary
+                            HomeTab.PHOTOS -> Icons.Outlined.Photos
                             HomeTab.ALBUMS -> Icons.Outlined.FolderCopy
                             HomeTab.DISCOVER -> Icons.Outlined.Explore
                         },
@@ -525,7 +524,7 @@ private fun PhotoCell(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Outlined.CheckCircle,
+                    Icons.Outlined.Check,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(16.dp)
