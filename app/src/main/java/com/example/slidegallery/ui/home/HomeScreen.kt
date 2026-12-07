@@ -47,7 +47,7 @@ import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.FolderCopy
 import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.Photos
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.PlayCircleOutline
 import androidx.compose.material.icons.outlined.Slideshow
 import androidx.compose.material3.BottomAppBar
@@ -394,7 +394,7 @@ private fun HomeBottomBar(
                 ) {
                     Icon(
                         imageVector = when (item) {
-                            HomeTab.PHOTOS -> Icons.Outlined.Photos
+                            HomeTab.PHOTOS -> Icons.Outlined.PhotoLibrary
                             HomeTab.ALBUMS -> Icons.Outlined.FolderCopy
                             HomeTab.DISCOVER -> Icons.Outlined.Explore
                         },
@@ -525,7 +525,7 @@ private fun PhotoCell(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Outlined.PlayCircleOutline,
+                    Icons.Outlined.CheckCircle,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(16.dp)
@@ -647,15 +647,15 @@ fun rememberPhotoPermissionState(): PhotoPermissionState {
 
     // 生命周期回到前台时重新校验：用户可能在系统设置里改了授权
     DisposableEffect(context) {
-        val listener = androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle
+        val lifecycle = androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle
         val observer = object : androidx.lifecycle.DefaultLifecycleObserver {
             override fun onResume(owner: androidx.lifecycle.LifecycleOwner) {
                 status = check()
             }
         }
-        listener.addObserver(observer)
+        lifecycle.addObserver(observer)
         status = check()
-        onDispose { listener.removeObserver(observer) }
+        onDispose { lifecycle.removeObserver(observer) }
     }
 
     return PhotoPermissionState(

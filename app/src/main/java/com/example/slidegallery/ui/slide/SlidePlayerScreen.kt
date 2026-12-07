@@ -3,7 +3,6 @@ package com.example.slidegallery.ui.slide
 import android.content.pm.ActivityInfo
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -47,6 +46,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -96,7 +96,7 @@ import kotlinx.coroutines.launch
  *
  * @param onExit 退出播放，Boolean 表示是否因播放到底自然结束
  */
-@OptIn(ExperimentalAnimationApi::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SlidePlayerScreen(
     photos: List<Photo>,
@@ -222,14 +222,14 @@ fun SlidePlayerScreen(
             .background(Color.Black)
             .pointerInput(Unit) {
                 awaitEachGesture {
-                    val down = awaitPointerEvent()
+                    val down = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
                     down.changes.forEach { it.consume() }
                     var totalPan = Offset.Zero
                     var finished = false
                     var verticalDominant = false
 
                     while (!finished) {
-                        val event = awaitPointerEvent()
+                        val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
                         finished = event.changes.any { !it.pressed }
                         if (finished) break
                         event.changes.forEach { it.consume() }

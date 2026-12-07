@@ -41,14 +41,21 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
     private val selectedIdsState = MutableStateFlow<Set<Long>>(emptySet())
     private val errorHintState = MutableStateFlow<String?>(null)
 
-    val uiState: StateFlow<GalleryUiState> = combine(
+    val uiState: StateFlow<GalleryUiState> = combine<Any?, GalleryUiState>(
         photosState,
         selectedIdsState,
         settingsStore.gridColumns,
         settingsStore.settings,
         loadingState,
         errorHintState
-    ) { photos, selectedIds, columns, settings, loading, errorHint ->
+    ) { v: List<Any?> ->
+        @Suppress("UNCHECKED_CAST")
+        val photos = v[0] as List<Photo>
+        val selectedIds = v[1] as Set<Long>
+        val columns = v[2] as Int
+        val settings = v[3] as SlideSettings
+        val loading = v[4] as Boolean
+        val errorHint = v[5] as String?
         GalleryUiState(
             photos = photos,
             groups = mediaRepository.groupByDate(photos),
