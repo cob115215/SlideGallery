@@ -25,12 +25,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # 关键：用官方 action 提供确切的 Gradle 8.7，避免依赖构建机自带版本，
+      # 关键：用官方 action 提供确切的 Gradle 8.9，避免依赖构建机自带版本，
       # 也彻底绕开 gradle-wrapper.jar 缺失 / GradleWrapperMain 找不到的问题。
-      - name: 安装 Gradle 8.7
+      - name: 安装 Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.9'
 
       - name: 构建 Debug APK
         # 直接用 gradle 命令（由 setup-gradle 提供），不走 ./gradlew
