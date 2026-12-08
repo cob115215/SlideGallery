@@ -25,11 +25,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: 配置 Gradle 缓存
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: 赋予 gradlew 执行权限
-        run: chmod +x gradlew
+      - name: 生成 Gradle Wrapper
+        run: |
+          # 仓库里没有 gradle-wrapper.jar 时，现场生成，避免 GradleWrapperMain 找不到
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "未检测到 gradle-wrapper.jar，准备现场生成 wrapper (Gradle 8.7)..."
+            if ! command -v gradle >/dev/null 2>&1; then
+              echo "构建机无自带 gradle，临时安装..."
+              SDKMAN_DIR="$HOME/.sdkman"
+              curl -s "https://get.sdkman.io" | bash
+              # shellcheck disable=SC1091
+              source "$SDKMAN_DIR/bin/sdkman-init.sh"
+              sdk install gradle 8.7 < /dev/null
+            fi
+            gradle wrapper --gradle-version 8.7 --distribution-type bin
+          fi
+          chmod +x gradlew
+          ./gradlew --version
 
       - name: 构建 Debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
