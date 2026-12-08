@@ -67,6 +67,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -135,8 +136,11 @@ fun HomeScreen(
     }
 
     val isSelectionMode = selectedIds.isNotEmpty()
-    val selectedPhotos = remember(photos, selectedIds) {
-        photos.filter { it.id in selectedIds }
+    val selectedPhotos = remember(photos, groups, selectedIds) {
+        // 从分组中取，保持与网格一致的顺序，并避免 O(n²) 的 Set 探测
+        val pool = groups.flatMap { it.photos }.ifEmpty { photos }
+        val byId = pool.associateBy { it.id }
+        selectedIds.mapNotNull { byId[it] }
     }
 
     Scaffold(
@@ -393,7 +397,7 @@ private fun HomeBottomBar(
                 ) {
                     Icon(
                         imageVector = when (item) {
-                            HomeTab.PHOTOS -> Icons.Outlined.Photos
+                            HomeTab.PHOTOS -> Icons.Outlined.PhotoLibrary
                             HomeTab.ALBUMS -> Icons.Outlined.FolderCopy
                             HomeTab.DISCOVER -> Icons.Outlined.Explore
                         },
@@ -446,7 +450,7 @@ private fun PhotoGrid(
                 DateHeader(label = group.label, count = group.photos.size)
             }
             items(items = group.photos, key = { it.id }) { photo ->
-                val globalIndex = photos.indexOf(photo)
+                val globalIndex = photos.indexOfFirst { it.id == photo.id }
                 PhotoCell(
                     photo = photo,
                     selected = photo.id in selectedIds,
@@ -645,8 +649,9 @@ fun rememberPhotoPermissionState(): PhotoPermissionState {
     ) { status = check() }
 
     // 生命周期回到前台时重新校验：用户可能在系统设置里改了授权
+    @Suppress("DEPRECATION")
     DisposableEffect(context) {
-        val lifecycle = androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle
+        val lifecycle = ProcessLifecycleOwner.get().lifecycle
         val observer = object : androidx.lifecycle.DefaultLifecycleObserver {
             override fun onResume(owner: androidx.lifecycle.LifecycleOwner) {
                 status = check()
