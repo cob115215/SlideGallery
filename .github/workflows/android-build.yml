@@ -25,31 +25,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: 生成 Gradle Wrapper
-        run: |
-          # 仓库里没有 gradle-wrapper.jar 时，现场生成，避免 GradleWrapperMain 找不到
-          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
-            echo "未检测到 gradle-wrapper.jar，准备现场生成 wrapper (Gradle 8.7)..."
-            if ! command -v gradle >/dev/null 2>&1; then
-              echo "构建机无自带 gradle，临时安装..."
-              SDKMAN_DIR="$HOME/.sdkman"
-              curl -s "https://get.sdkman.io" | bash
-              # shellcheck disable=SC1091
-              source "$SDKMAN_DIR/bin/sdkman-init.sh"
-              sdk install gradle 8.7 < /dev/null
-            fi
-            gradle wrapper --gradle-version 8.7 --distribution-type bin
-          fi
-          chmod +x gradlew
-          ./gradlew --version
+      # 关键：用官方 action 提供确切的 Gradle 8.7，避免依赖构建机自带版本，
+      # 也彻底绕开 gradle-wrapper.jar 缺失 / GradleWrapperMain 找不到的问题。
+      - name: 安装 Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: 构建 Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+        # 直接用 gradle 命令（由 setup-gradle 提供），不走 ./gradlew
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
 
       - name: 上传 APK
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: SlideGallery-debug
+          name: SlideGallery-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-          retention-days: 7
+          if-no-files-found: error
